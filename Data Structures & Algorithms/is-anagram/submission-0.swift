@@ -15,10 +15,3 @@ class Solution {
         return hashMap1 == hashMap2
     }
 }
-
-/*
-Algo
-Step 1 Early exit if both string count are not same
-Step 2 create a hash map for both which contains the count of each Character of both strings
-Step 3 return true if all characters of both array contains 2 in hashmap
-*/
