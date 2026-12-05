@@ -17,10 +17,3 @@ class Solution {
         return frequency1 == frequency2
     }
 }
-
-/*
-Algo
-Step 1 Early exit if both string count are not same
-Step 2 Create a fixed size hash map for both strings which contains the count of each Character of in strings
-Step 3 return true if both hashMap are equal
-*/

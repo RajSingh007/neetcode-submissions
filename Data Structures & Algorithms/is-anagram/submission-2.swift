@@ -2,24 +2,40 @@ class Solution {
     func isAnagram(_ s: String, _ t: String) -> Bool {
         //Early exit check
         if s.count != t.count { return false }
-        let sChars = Array(s)
-        let tChars = Array(t)
-        let count = sChars.count
-        var hashMap1: [Character: Int] = .init(minimumCapacity: count)
-        var hashMap2: [Character: Int] = .init(minimumCapacity: count)
+        var frequency = Array(repeating: 0, count: 26)
 
-        for i in 0..<sChars.count {
-            hashMap1[sChars[i], default: 0] += 1
-            hashMap2[tChars[i], default: 0] += 1
+        for char in s {
+            let index = Int(char.asciiValue! - UInt8(ascii: "a"))
+            frequency[index] += 1
+        }
+        for char in t {
+            let index = Int(char.asciiValue! - UInt8(ascii: "a"))
+            if frequency[index] == 0 {
+                return false
+            }
+            frequency[index] -= 1
         }
 
-        return hashMap1 == hashMap2
+        return true
     }
 }
 
 /*
-Algo
-Step 1 Early exit if both string count are not same
-Step 2 create a hash map for both which contains the count of each Character of both strings
-Step 3 return true if all characters of both array contains 2 in hashmap
+Time complexity: O(n)
+Auxiliary space: O(1)
+
+Pattern: Hashing / Frequency counting
+
+Step 1: If the lengths of both strings are different, return false.
+
+Step 2: Initialize a fixed-size frequency array of 26 elements with zeros.
+
+Step 3: Traverse the first string and increment the frequency of each character at its corresponding index.
+let index = Int(char.asciiValue! - UInt8(ascii: "a"))
+
+Step 4: Traverse the second string. For each character:
+- If its corresponding frequency is zero, return false.
+- Otherwise, decrement its frequency by one.
+
+Step 5: Return true, since all character frequencies must be balanced after processing two equal-length strings without allowing any frequency to become negative.
 */
